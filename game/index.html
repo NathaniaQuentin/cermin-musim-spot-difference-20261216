@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cermin Musim — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud-top">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span></div>
+      <div>
+        <h1>Cermin Musim</h1>
+        <p id="scene-name">Scene 1 · Kebun Dua Musim</p>
+      </div>
+    </div>
+    <div class="stat" id="counter-box">
+      <span class="stat-label">Sisa perbedaan</span>
+      <strong id="counter">8</strong>
+      <span class="stat-sub" id="found-text">0 dari 8 ketemu</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Waktu</span>
+      <strong id="timer">2:30</strong>
+      <div class="timebar"><div id="timebar-fill"></div></div>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Skor</span>
+      <strong id="score">0</strong>
+      <span class="stat-sub" id="combo">combo ×1</span>
+    </div>
+    <div class="actions">
+      <button id="hint-btn" type="button">💡 Hint <span id="hint-count">(3)</span></button>
+      <button id="pause-btn" type="button">⏸ Jeda</button>
+      <button id="sound-btn" type="button">🔊 Suara</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <figure class="panel">
+      <figcaption><span class="panel-tag">GAMBAR A</span><span class="panel-note">klik perbedaan di sini…</span></figcaption>
+      <canvas id="canvas-a" width="604" height="342" tabindex="0" aria-label="Gambar A, klik perbedaan"></canvas>
+    </figure>
+    <div id="divider" aria-hidden="true"><span>≠</span></div>
+    <figure class="panel">
+      <figcaption><span class="panel-tag alt">GAMBAR B</span><span class="panel-note">…atau di sini</span></figcaption>
+      <canvas id="canvas-b" width="604" height="342" tabindex="0" aria-label="Gambar B, klik perbedaan"></canvas>
+    </figure>
+    <div id="overlay" hidden>
+      <div class="overlay-card">
+        <h2 id="overlay-title">Scene selesai!</h2>
+        <p id="overlay-text"></p>
+        <div class="overlay-buttons">
+          <button id="overlay-main" type="button">Scene berikutnya →</button>
+          <button id="overlay-replay" type="button">Ulangi scene ini</button>
+        </div>
+      </div>
+    </div>
+    <div id="toast" hidden></div>
+  </main>
+
+  <footer id="hud-bottom">
+    <nav id="scene-tabs" aria-label="Pilih scene"></nav>
+    <p class="keys">Mouse: klik bedanya · Keyboard: ←↑↓→ gerakkan bidikan, Enter tebak, Tab pindah gambar, H hint, P jeda, M suara · Klik salah: −5 detik</p>
+    <div id="dots" aria-label="Perbedaan yang sudah ketemu"></div>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

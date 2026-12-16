@@ -1,0 +1,96 @@
+/* Cermin Musim — layout 1280x480, dua panel berdampingan */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --ink: #fdf6e9;
+  --ink-dim: #cdbfa5;
+  --bg: #1c1626;
+  --bg2: #2a1f3d;
+  --card: #33254d;
+  --accent: #ffb84d;
+  --accent2: #5ee0c0;
+  --danger: #ff6b6b;
+}
+html, body { height: 100%; }
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: radial-gradient(1100px 520px at 50% -10%, #453064 0%, var(--bg2) 45%, var(--bg) 100%);
+  color: var(--ink);
+  overflow: hidden;
+}
+#app { width: 1280px; height: 480px; margin: 0 auto; padding: 8px 14px 6px; display: flex; flex-direction: column; }
+
+/* ---------- HUD atas ---------- */
+#hud-top { display: flex; align-items: center; gap: 14px; height: 62px; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 252px; }
+.brand-mark { display: flex; gap: 3px; }
+.brand-mark span { width: 15px; height: 30px; border-radius: 8px 2px 8px 2px; background: linear-gradient(160deg, #ffd98a, #ff9a3d); box-shadow: 0 2px 8px rgba(255,154,61,.45); }
+.brand-mark span:last-child { background: linear-gradient(160deg, #9be8d4, #2fbfa0); border-radius: 2px 8px 2px 8px; box-shadow: 0 2px 8px rgba(47,191,160,.45); }
+.brand h1 { font-size: 25px; letter-spacing: .4px; line-height: 1; }
+.brand p { font-size: 12.5px; color: var(--ink-dim); margin-top: 3px; }
+.stat { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 5px 14px 6px; text-align: center; min-width: 118px; }
+.stat-label { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: 1.4px; color: var(--ink-dim); }
+.stat strong { font-size: 26px; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.stat-sub { display: block; font-size: 11px; color: var(--ink-dim); }
+#counter-box { border-color: rgba(255,184,77,.55); background: rgba(255,184,77,.10); }
+#counter { color: var(--accent); }
+#timer.low { color: var(--danger); animation: pulse 1s infinite; }
+@keyframes pulse { 50% { opacity: .45; } }
+.timebar { height: 5px; border-radius: 3px; background: rgba(255,255,255,.14); margin-top: 3px; overflow: hidden; }
+#timebar-fill { height: 100%; width: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--accent2), var(--accent)); transition: width .25s linear; }
+.actions { margin-left: auto; display: flex; gap: 8px; }
+button {
+  font: inherit; font-size: 13.5px; font-weight: 600; color: var(--ink);
+  background: var(--card); border: 1px solid rgba(255,255,255,.18); border-radius: 10px;
+  padding: 9px 13px; cursor: pointer; transition: transform .08s, background .15s;
+}
+button:hover { background: #423163; transform: translateY(-1px); }
+button:active { transform: translateY(1px); }
+button:disabled { opacity: .45; cursor: default; transform: none; }
+#hint-btn { background: linear-gradient(160deg, #8a5a17, #6e4710); border-color: rgba(255,184,77,.6); }
+
+/* ---------- Panggung dua gambar ---------- */
+#stage { position: relative; display: flex; align-items: flex-start; gap: 6px; margin-top: 2px; }
+.panel { flex: 0 0 auto; }
+.panel figcaption { display: flex; align-items: center; gap: 8px; height: 22px; padding: 0 2px; }
+.panel-tag { font-size: 11px; font-weight: 800; letter-spacing: 1.6px; color: #2a1a05; background: var(--accent); border-radius: 6px; padding: 2px 8px; }
+.panel-tag.alt { background: var(--accent2); color: #04302a; }
+.panel-note { font-size: 11.5px; color: var(--ink-dim); font-style: italic; }
+canvas {
+  display: block; width: 604px; height: 342px; border-radius: 14px; cursor: crosshair;
+  border: 3px solid rgba(255,255,255,.22); box-shadow: 0 10px 28px rgba(0,0,0,.45);
+  background: #87b7d9; outline: none;
+}
+canvas:focus-visible { border-color: var(--accent); }
+#divider { align-self: center; margin-top: 22px; }
+#divider span {
+  display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--card); border: 1px solid rgba(255,255,255,.25); font-weight: 800; font-size: 14px; color: var(--accent);
+}
+
+/* ---------- Overlay & toast ---------- */
+#overlay { position: absolute; inset: 22px 0 0; display: grid; place-items: center; background: rgba(18,12,30,.55); border-radius: 14px; z-index: 5; }
+#overlay[hidden] { display: none; }
+.overlay-card { background: linear-gradient(165deg, #3d2c5e, #2a1f45); border: 1px solid rgba(255,184,77,.5); border-radius: 18px; padding: 26px 38px; text-align: center; box-shadow: 0 18px 50px rgba(0,0,0,.55); }
+.overlay-card h2 { font-size: 34px; margin-bottom: 8px; }
+.overlay-card p { color: var(--ink-dim); font-size: 15px; line-height: 1.55; white-space: pre-line; }
+.overlay-buttons { display: flex; gap: 10px; justify-content: center; margin-top: 18px; }
+#overlay-main { background: linear-gradient(160deg, #ffb84d, #ff8a2a); color: #331c02; border: none; font-size: 15px; padding: 11px 20px; }
+#toast {
+  position: absolute; left: 50%; top: 34px; transform: translateX(-50%); z-index: 6;
+  background: rgba(24,16,40,.92); border: 1px solid var(--accent2); color: var(--ink);
+  font-weight: 700; font-size: 15px; border-radius: 999px; padding: 7px 18px; pointer-events: none;
+}
+#toast.bad { border-color: var(--danger); }
+#toast[hidden] { display: none; }
+
+/* ---------- HUD bawah ---------- */
+#hud-bottom { display: flex; align-items: center; gap: 14px; height: 40px; margin-top: auto; }
+#scene-tabs { display: flex; gap: 6px; }
+#scene-tabs button { padding: 6px 11px; font-size: 12.5px; border-radius: 999px; }
+#scene-tabs button.active { background: var(--accent); color: #331c02; border-color: var(--accent); }
+#scene-tabs button.done { border-color: var(--accent2); color: var(--accent2); }
+#scene-tabs button.done.active { background: var(--accent2); color: #04302a; }
+.keys { font-size: 11.5px; color: var(--ink-dim); flex: 1; text-align: center; }
+#dots { display: flex; gap: 5px; min-width: 150px; justify-content: flex-end; }
+#dots i { width: 13px; height: 13px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35); display: block; }
+#dots i.found { background: var(--accent2); border-color: var(--accent2); box-shadow: 0 0 8px rgba(94,224,192,.8); }
